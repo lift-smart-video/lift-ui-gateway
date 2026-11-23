@@ -1,0 +1,59 @@
+server:
+  port: 8281
+
+spring:
+  primary:
+    datasource:
+      #url: jdbc:postgresql://20.70.232.153:5432/sensoraas_db
+      url: jdbc:postgresql://localhost:5432/sensoraas_db
+      username: postgres
+      password: postgres
+      driver: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: 5
+        maxLifetime: 20000
+        leakDetectionThreshold: 2000
+        connectionTimeout: 10000
+  replica:
+    datasource:
+      url: jdbc:postgresql://localhost:5432/sensoraas_db
+      username: postgres
+      password: postgres
+      driver: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: 5
+        maxLifetime: 20000
+        leakDetectionThreshold: 15000
+        connectionTimeout: 10000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        generate_statistics: false
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+
+security:
+  jwt:
+    secret-key: TGlmdFVJR2F0ZXdheVNlY3JldEtleUZvckp3dFRva2VuQDEyMyE=
+    expiration-time: 3600000
+
+jasypt:
+  secret-key: LiftUI@123!
+
+apiServer:
+  configFilePath: c:\\Softwares\\workspace\\lift\\lab-discovery\\src\\main\\config\\sensoraas-api-azure.ini
+  ip: localhost
+  port: '9091'
+  isSSL: true
+  timeout: 5000
+  trustStorePath: 'C:\Softwares\workspace\lift\deployables\sensoras-api\lift-keystore.jks'
+  trustStorePass: LIFT123
+  trustStoreType: JKS
+
+LOG_PATH: logs

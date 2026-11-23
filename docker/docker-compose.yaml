@@ -1,0 +1,9 @@
+services:
+  app:
+    image: lift/ui-gateway:1
+    ports:
+      - 127.0.0.1:8281ō:8281
+    working_dir: /app
+    restart: always
+    volumes:
+      - $PWD/lift-keystore.jks:/app/config/lift-keystore.jks
