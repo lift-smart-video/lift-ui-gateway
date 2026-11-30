@@ -11,10 +11,10 @@
   <relativePath/> <!-- lookup parent from repository -->
  </parent>
 
- <groupId>com.ericsson.lift</groupId>
- <artifactId>ui-gateway</artifactId>
+ <groupId>lift-smart-video</groupId>
+ <artifactId>lift-ui-gateway</artifactId>
  <version>0.0.1-SNAPSHOT</version>
- <name>ui-gateway</name>
+ <name>lift-ui-gateway</name>
  <description>UI Gateway for LIFT UI</description>
 
  <properties>
@@ -62,6 +62,12 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+  <dependency>
+   <groupId>org.springdoc</groupId>
+   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+   <version>3.2.1</version>
+  </dependency>
 
         <dependency>
             <groupId>org.apache.thrift</groupId>
@@ -114,11 +120,6 @@
    <version>3.13.0</version>
   </dependency>
 
-  <dependency>
-   <groupId>org.springdoc</groupId>
-   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-   <version>2.0.2</version>
-  </dependency>
 
   <!-- Use Jakarta not javax -->
   <dependency>
@@ -160,11 +161,6 @@
    <groupId>org.apache.commons</groupId>
    <artifactId>commons-configuration2</artifactId>
    <version>2.8.0</version>
-  </dependency>
-  <dependency>
-   <groupId>org.apache.commons</groupId>
-   <artifactId>commons-lang3</artifactId>
-   <version>3.12.0</version>
   </dependency>
 
  </dependencies>
